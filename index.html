@@ -5,6 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Maqr — Hardware and software for the power industry</title>
 <meta name="description" content="Maqr architects closed-loop power infrastructure across Southeast Asia: measurement, protection and continuity. Part of Eonnora Group." />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script>
+/* Tab icon: cycles the three symbols of the Maqr mark (Data, Power, Continuity) while the
+   tab is in front. Rests on Power when the tab is in the background or motion is reduced.
+   The files linked above are what bookmarks, search results and home screens use. */
+(function () {
+  var cv = document.createElement('canvas'), cx = cv.getContext && cv.getContext('2d');
+  if (!cx || !window.Path2D || !window.matchMedia) return;
+  var MARKS = [ /* width, height, path: brand SVGs, unchanged */
+    [71.22, 71.22, 'M71.21 29.41 41.6 29.41 41.6 0 29.61 0 29.61 29.42 0 29.42 0 41.41 29.61 41.41 29.61 41.56 41.6 41.6 41.6 41.6 29.61 41.56 29.61 71.22 41.6 71.22 41.6 41.6 71.22 41.41 71.21 29.41Z'],
+    [67.19, 71.13, 'M67.19 29.34 33.56 29.34 37.57 0 10.93 29.34 10.93 29.34 10.99 29.31 0 41.45 33.88 41.45 29.96 71.13 56.65 41.29 56.62 41.27 56.76 41.27 67.19 29.34Z'],
+    [84.71, 71.21, 'M84.69,7.64V.07h-12.15l.05,5.98s.64,11.49-10.79,11.96c-1.85.07-3.69-.41-5.27-1.33l-6.27-3.62h0S38.51,5.57,30.6,1.76c-.01,0-.06-.02-.06-.02,0,0-12.88-5.01-22.4,1.97C-.78,10.26.02,21.94.02,21.94v7.5l12.15-.05-.05-5.86s-.64-11.49,10.79-11.96c1.85-.07,3.69.41,5.27,1.33l6.27,3.62h0s11.75,7.48,19.66,11.28c.01,0,.06.02.06.02,0,0,12.88,5.01,22.4-1.97,8.92-6.55,8.12-18.22,8.12-18.22Z M84.69,49.28v-7.57h-12.15l.05,5.98s.64,11.49-10.79,11.96c-1.85.07-3.69-.41-5.27-1.33l-6.27-3.62h0s-11.75-7.48-19.66-11.28c-.01,0-.06-.02-.06-.02,0,0-12.88-5.01-22.4,1.97C-.78,51.89.02,63.57.02,63.57v7.5l12.15-.05-.05-5.86s-.64-11.49,10.79-11.96c1.85-.07,3.69.41,5.27,1.33l6.27,3.62h0s11.75,7.48,19.66,11.28c.01,0,.06.02.06.02,0,0,12.88,5.01,22.4-1.97,8.92-6.55,8.12-18.22,8.12-18.22Z']
+  ].map(function (m) { return { w: m[0], h: m[1], p: new Path2D(m[2]) }; });
+  var SIZE = 64, FILL = 0.875, HOLD = 1600, STEPS = 8, STEP = 32, POWER = 1;
+  var dark = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var link = document.createElement('link'), cache = {}, now = POWER, timer = 0;
+  cv.width = cv.height = SIZE; link.rel = 'icon'; link.type = 'image/png';
+
+  function mark(i, dy) {
+    var m = MARKS[i], k = SIZE * FILL / Math.max(m.w, m.h);
+    cx.setTransform(k, 0, 0, k, (SIZE - m.w * k) / 2, (SIZE - m.h * k) / 2 + dy);
+    cx.fill(m.p);
+  }
+  function show(from, to, f) { /* step f of STEPS: `from` slides up and out, `to` slides up in */
+    var key = from + ':' + to + ':' + f;
+    if (!cache[key]) {
+      var t = (1 - Math.cos(Math.PI * f / STEPS)) / 2; /* ease in-out */
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, SIZE, SIZE);
+      cx.fillStyle = dark.matches ? '#F5F5F5' : '#121212';
+      if (f < STEPS) mark(from, -t * SIZE);
+      if (f > 0) mark(to, (1 - t) * SIZE);
+      cache[key] = cv.toDataURL('image/png');
+    }
+    link.href = cache[key];
+  }
+  function next() {
+    var from = now, to = (now + 1) % MARKS.length, f = 0;
+    (function step() {
+      show(from, to, ++f);
+      if (f < STEPS) { timer = setTimeout(step, STEP); return; }
+      now = to; timer = setTimeout(next, HOLD);
+    })();
+  }
+  function run() {
+    clearTimeout(timer); now = POWER; show(POWER, POWER, 0);
+    if (!document.hidden && !calm.matches) timer = setTimeout(next, HOLD);
+  }
+
+  [].forEach.call(document.querySelectorAll('link[rel~="icon"]'), function (l) { l.remove(); });
+  document.head.appendChild(link);
+  document.addEventListener('visibilitychange', run);
+  [dark, calm].forEach(function (q) { if (q.addEventListener) q.addEventListener('change', function () { cache = {}; run(); }); });
+  run();
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />

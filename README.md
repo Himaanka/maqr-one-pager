@@ -8,6 +8,9 @@ film/maqr-1080.mp4          scroll film, wide screens      (18.8 MB)
 film/maqr-720.mp4           scroll film, smaller screens   (10.6 MB)
 film/maqr-portrait-720.mp4  scroll film, phones            (7.2 MB)
 film/poster-*.webp          still frames shown before the film loads
+favicon.svg                 tab icon (turns white on dark tab bars)
+favicon.ico                 tab icon for older browsers and search results
+apple-touch-icon.png        home-screen icon on iPhone and iPad
 ```
 
 The page loads two fonts from Google Fonts (Be Vietnam Pro, IBM Plex Mono). Everything else is in this folder.
@@ -80,3 +83,4 @@ From then on, every push to `main` redeploys automatically. Pushes to other bran
 - The hero film plays as you scroll, on desktop and on a phone.
 - The tour cards (Data, Power, Continuity) appear and **Skip to site ↓** works.
 - **Contact us** scrolls to the contact section, and **Copy address** copies the email address.
+- The tab icon cycles through the three Maqr symbols while the page is open, and rests on the bolt in a background tab.
